@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; script-src 'sha256-/r/1XnoIGx1IDhOzNDKHyjH7H2OODFjyhJ8nCiQnWsU='; style-src 'sha256-7cj6C7U3krD7JqF9oyEfs4cOe4UFpkhky4RnJUd3UcY='; script-src-attr 'none'; style-src-attr 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; script-src 'sha256-4Jf39jTemkGpHFuI2Yzxqks8sL4rlzskUDEta2PZ+tw='; style-src 'sha256-LEv2KK5qX9U/PCa6Q5HmpxugXQG3mJtiThnx7AWm3rU='; script-src-attr 'none'; style-src-attr 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="VORR tests application authorization and audit controls under simulated load.">
@@ -36,6 +36,26 @@
 .transport{display:grid;grid-template-columns:6rem 1fr auto;gap:1rem;align-items:center;padding:.85rem 1rem}.transport input{width:100%;accent-color:var(--acid)}.transport output{font-size:.8rem;white-space:nowrap}.transport button{padding:.4rem .65rem}.transport input:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
 .replay-caption{font-size:.8rem;color:var(--muted);padding:0 1rem .8rem;margin:0}
 @media(max-width:460px){.scene dl div{padding:.45rem}.scene dt{font-size:.66rem}.transport{gap:.5rem;padding-inline:.65rem}.transport output{font-size:.69rem}}
+.recording{position:relative;background:#0b1426;overflow:hidden}
+.recording-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.7rem;padding:.7rem 1rem;background:#0c1425;border-bottom:1px solid var(--line);font-size:.72rem;color:#c7d5f1}
+.window-dots{display:flex;gap:.35rem}.window-dots i{width:.43rem;height:.43rem;border-radius:50%;background:#6681a6}
+.recording-label{justify-self:end;font-size:.62rem;letter-spacing:.08em;color:#a9bbdf}
+.recording-body{display:grid;grid-template-columns:9rem minmax(0,1fr)}
+.recording-nav{display:flex;flex-direction:column;gap:.25rem;padding:.8rem .55rem;border-right:1px solid var(--line);background:#0c1528}
+.recording-nav span{padding:.48rem .5rem;border:1px solid transparent;border-radius:5px;color:#acbbd8;font-size:.79rem;white-space:nowrap}
+.recording-nav [data-active="true"]{color:#e7f7ff;background:#253c60;border-color:#49678a}
+.recording .scene{padding:clamp(1rem,3.5vw,2.4rem);min-height:0}
+.recording .scene h3{font-size:clamp(1.5rem,3.6vw,2.9rem)}
+.recording .scene dl{margin-top:1rem}
+.event-table{margin-top:1rem;table-layout:fixed}.event-table caption{text-align:left;color:#dbe6ff;font-size:.79rem;padding-bottom:.2rem}
+.event-table th:first-child{width:24%}.event-table th:last-child{width:28%}.event-table td{overflow-wrap:anywhere;vertical-align:middle}
+.event-badge{display:inline-block;padding:.18rem .4rem;border-radius:4px;background:#244b40;color:#c0ffdf;line-height:1.25}
+[data-state="blocked"] .event-badge{background:#492f55;color:#ffd4f5}
+.operator-cursor{position:absolute;top:0;left:0;z-index:2;width:24px;height:29px;pointer-events:none;transform:translate(var(--cursor-x,65px),var(--cursor-y,67px));transition:transform .6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 2px 2px #000b)}
+.operator-cursor::before,.operator-cursor::after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,91% 64%,54% 67%,68% 97%,49% 100%,35% 72%,9% 93%)}
+.operator-cursor::before{background:#0b1020;inset:-2px}.operator-cursor::after{background:#fff}
+@media(max-width:620px){.recording-body{grid-template-columns:1fr}.recording-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-right:0;border-bottom:1px solid var(--line);padding:.45rem}.recording-nav span{font-size:clamp(.63rem,2.4vw,.8rem);text-align:center;padding:.36rem .12rem}.recording-top{grid-template-columns:auto 1fr auto;padding-inline:.62rem}.recording-top .mono{font-size:.64rem}}
+@media(prefers-reduced-motion:reduce){.operator-cursor{transition:none}}
 </style>
 </head>
 <body>
@@ -55,16 +75,33 @@
 </div></section></section>
 <section class="replay" id="replay" aria-labelledby="replay-title">
 <h2 id="replay-title">A traffic spike at enterprise scale</h2>
-<p class="section-intro">Follow a release at Aster Clearing, a fictional payments company, as traffic surges and an authorization dependency goes offline.</p>
+<p class="section-intro">Watch a release engineer at Aster Clearing, a fictional payments company, trace an authorization outage and check the release gate.</p>
 <div class="player">
-  <div class="scene" id="replay-scene" data-state="steady">
+  <div class="recording" id="recording">
+    <div class="recording-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mono">VORR Console / Aster Clearing</span><span class="recording-label">SIMULATION</span></div>
+    <div class="recording-body">
+      <div class="recording-nav" aria-label="Console sections in the recording">
+        <span id="screen-overview" data-active="true">Overview</span>
+        <span id="screen-traffic">Traffic</span>
+        <span id="screen-events">Audit log</span>
+        <span id="screen-release">Release gate</span>
+      </div>
+      <div class="scene" id="replay-scene" data-state="steady">
     <p class="eyebrow">Aster Clearing · <span id="replay-phase">Baseline</span></p>
     <h3 id="replay-heading">Service starts in a healthy state</h3>
     <p id="replay-description">Authorized account reads succeed. Cross-account requests are denied and logged.</p>
     <dl><div><dt>Modeled traffic / min</dt><dd id="replay-traffic">12,000</dd></div><div><dt>Regions</dt><dd>3</dd></div><div><dt>Control outcome</dt><dd id="replay-outcome">Passing</dd></div></dl>
+        <table class="event-table">
+          <caption>Event details</caption>
+          <thead><tr><th scope="col">Time (UTC)</th><th scope="col">Event</th><th scope="col">Result</th></tr></thead>
+          <tbody><tr><td id="event-time">14:30:00</td><td id="event-name">Account read policy</td><td><span class="event-badge" id="event-result">Passed</span></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div id="operator-cursor" class="operator-cursor" aria-hidden="true"></div>
   </div>
   <div class="transport"><button class="button" type="button" id="replay-play">Play</button><input type="range" id="replay-seek" min="0" max="24" value="0" aria-label="Replay position in seconds"><output class="mono" id="replay-time">0:00 / 0:24</output></div>
-  <p class="replay-caption">Illustrative replay with synthetic data. Traffic figures describe the scenario.</p>
+  <p class="replay-caption">Simulated console walkthrough. All events and traffic figures are illustrative.</p>
 </div>
 </section>
 <section class="features" id="use-cases" aria-labelledby="controls-title">
@@ -155,10 +192,34 @@ const replayFrames=[
   {at:17,phase:"Regression check",title:"A faulty release fails the gate",description:"A separate synthetic run allows a protected read during the same outage. VORR flags the wrong decision so the team can block the release.",traffic:96000,outcome:"Gate failed",state:"blocked"},
   {at:22,phase:"Recovery",title:"The corrected build passes",description:"After the fix, the team reruns the outage scenario and confirms the protected reads are denied and logged.",traffic:16000,outcome:"Passing",state:"steady"}
 ];
+const operatorSteps=[
+  {at:0,section:"overview",target:"screen-overview",event:"Account read policy",result:"Passed"},
+  {at:4,section:"overview",target:"screen-traffic",event:"Account read policy",result:"Passed"},
+  {at:5,section:"traffic",target:"replay-traffic",event:"Traffic threshold exceeded",result:"Observed"},
+  {at:10,section:"traffic",target:"screen-events",event:"Traffic threshold exceeded",result:"Observed"},
+  {at:11,section:"events",target:"event-result",event:"Authorization dependency unavailable",result:"Denied + logged"},
+  {at:16,section:"events",target:"screen-release",event:"Authorization dependency unavailable",result:"Denied + logged"},
+  {at:17,section:"release",target:"event-result",event:"Protected read returned Allow",result:"Release blocked"},
+  {at:22,section:"release",target:"event-result",event:"Corrected build replay",result:"Passed"}
+];
 const seek=byId("replay-seek");
 const play=byId("replay-play");
 let replayTimer=null;
 let replayPosition=0;
+function renderOperator(position){
+  const step=operatorSteps.findLast(item=>item.at<=position);
+  for(const section of ["overview","traffic","events","release"]){
+    byId("screen-"+section).dataset.active=String(section===step.section);
+  }
+  byId("event-time").textContent="14:30:"+String(step.at).padStart(2,"0");
+  byId("event-name").textContent=step.event;
+  byId("event-result").textContent=step.result;
+  const stage=byId("recording").getBoundingClientRect();
+  const target=byId(step.target).getBoundingClientRect();
+  const cursor=byId("operator-cursor");
+  cursor.style.setProperty("--cursor-x", (target.left-stage.left+target.width*.67)+"px");
+  cursor.style.setProperty("--cursor-y", (target.top-stage.top+target.height*.65)+"px");
+}
 function renderReplay(position){
   replayPosition=position;
   const frame=replayFrames.findLast(item=>item.at<=position);
@@ -171,6 +232,7 @@ function renderReplay(position){
   byId("replay-outcome").textContent=frame.outcome;
   byId("replay-time").textContent="0:"+String(position).padStart(2,"0")+" / 0:24";
   seek.setAttribute("aria-valuetext",position+" seconds, "+frame.phase);
+  renderOperator(position);
 }
 function pauseReplay(){
   clearInterval(replayTimer);
@@ -188,6 +250,7 @@ play.addEventListener("click",()=>{
   play.textContent="Pause";
   replayTimer=setInterval(()=>seekReplay(replayPosition+1),1000);
 });
+window.addEventListener("resize",()=>renderOperator(replayPosition));
 renderReplay(0);
 </script>
 </body>
