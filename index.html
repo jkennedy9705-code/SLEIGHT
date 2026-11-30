@@ -92,7 +92,7 @@ body{background:#07090e}header{min-height:68px;border-bottom-color:#252d3e}.bran
 <section class="release-stage recon-stage" id="reconciliation" aria-labelledby="recon-title">
 <div><p class="eyebrow">Payments reconciliation</p><h2 id="recon-title">Trace the money. Explain the gap.</h2>
 <p class="section-intro">Compare the expected settlement with the bank deposit. Trace timing differences and missing ledger adjustments back to the records behind them.</p>
-<p class="recon-note"><strong>Reliability target</strong> · 99.9999% of verified exception classifications on a labeled dataset. The sample walkthrough does not measure this target.</p></div>
+<p class="recon-note"><strong>The goal is zero unresolved discrepancies.</strong> Every match must be backed by source records. Missing evidence and ledger adjustments stay open until they’re resolved.</p></div>
 <div class="console recon-console">
 <div class="console-head mono"><strong>Settlement review</strong><span class="tag">SYNTHETIC RECORDS</span></div>
 <div class="console-body"><div class="recon-metrics"><div><span>Expected</span><strong>$842,150</strong></div><div><span>Bank deposit</span><strong>$838,950</strong></div><div><span>Unexplained</span><strong id="recon-gap">—</strong></div></div>
