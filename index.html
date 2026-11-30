@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; script-src 'sha256-dxfwsKNPMHdfFhRlLnNuxh0Oc/j/GSoEEySO0LKSHuw='; style-src 'sha256-6s2pFNQvPolNYdzo+FFSxTaoS/1od82qtOGQ6lhGaHY='; script-src-attr 'none'; style-src-attr 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; script-src 'sha256-dxfwsKNPMHdfFhRlLnNuxh0Oc/j/GSoEEySO0LKSHuw='; style-src 'sha256-AiMhr7wBwyBGWKhxA+dILucyNNJ5OZit9mZxs8skdsU='; script-src-attr 'none'; style-src-attr 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="TRESSK tests application authorization and audit controls under simulated load.">
@@ -56,12 +56,13 @@
 .operator-cursor::before{background:#0b1020;inset:-2px}.operator-cursor::after{background:#fff}
 @media(max-width:620px){.recording-body{grid-template-columns:1fr}.recording-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-right:0;border-bottom:1px solid var(--line);padding:.45rem}.recording-nav span{font-size:clamp(.63rem,2.4vw,.8rem);text-align:center;padding:.36rem .12rem}.recording-top{grid-template-columns:auto 1fr auto;padding-inline:.62rem}.recording-top .mono{font-size:.64rem}}
 @media(prefers-reduced-motion:reduce){.operator-cursor{transition:none}}
-.brand{display:inline-flex;align-items:center;gap:.65rem;text-transform:uppercase;letter-spacing:.14em;font-size:1.12rem;font-weight:650}.tressk-mark{width:1.2rem;height:1.2rem;flex:none;position:relative}.tressk-mark::before,.tressk-mark::after{content:"";position:absolute;inset:0;background:var(--acid)}.tressk-mark::before{clip-path:polygon(0 8%,100% 8%,92% 31%,13% 44%)}.tressk-mark::after{clip-path:polygon(39% 47%,61% 38%,68% 92%,32% 92%)}
+.brand{display:inline-flex;align-items:center;gap:.65rem;text-transform:uppercase;letter-spacing:.14em;font-size:1.12rem;font-weight:650}
 @media(max-width:350px){header nav{gap:.45rem}header nav a{font-size:.74rem}.brand{font-size:.9rem}}
+.brand{gap:0}.brand-k{color:var(--acid)}
 </style>
 </head>
 <body>
-<header><a class="brand" href="./" aria-label="TRESSK home"><span class="tressk-mark" aria-hidden="true"></span>TRESSK</a><nav aria-label="Main navigation"><a href="#use-cases">Use cases</a><a href="#replay">Replay</a><a href="https://github.com/jkennedy9705-code/VORR">GitHub ↗</a></nav></header>
+<header><a class="brand" href="./" aria-label="TRESSK home">TRESS<span class="brand-k">K</span></a><nav aria-label="Main navigation"><a href="#use-cases">Use cases</a><a href="#replay">Replay</a><a href="https://github.com/jkennedy9705-code/VORR">GitHub ↗</a></nav></header>
 <main>
 <section class="hero" aria-labelledby="headline">
 <div><p class="eyebrow">Security control testing</p><h1 id="headline">Know what holds <span>before you ship.</span></h1><p class="lead">Verify access decisions, tenant boundaries, and audit events when traffic spikes or a dependency goes offline.</p><div class="actions"><a class="button" href="#replay">Watch enterprise replay</a><a class="button secondary" href="#start">Run TRESSK locally ↗</a></div></div>
