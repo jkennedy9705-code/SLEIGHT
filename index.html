@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; script-src 'sha256-XqJMzfXeu1OgPRLj8ekFZQUeVJGmpQxLjNrclgGlp6M='; style-src 'sha256-PUzKx9BxQj7MRX3hqMRURhGhlaYOzbzO/tO9SQDbukk='; script-src-attr 'none'; style-src-attr 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; script-src 'sha256-qwC5mJVKX5wR0hph6/vcNhOxy2AGlP5brMa5Q6JD7d4='; style-src 'sha256-gifFmQ9W9mUcqrbOLC3l4uo8FCmFsZO0mn/SOrgWF+c='; script-src-attr 'none'; style-src-attr 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="SLEIGHT tests payments authorization, account isolation, and audit controls before release.">
@@ -60,33 +60,24 @@
 @media(max-width:350px){header nav{gap:.45rem}header nav a{font-size:.74rem}.brand{font-size:.9rem}}
 .brand{gap:0}.brand-k{color:var(--acid)}
 .payout-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0 0 1rem}.payout-console select{max-width:25rem}.payout-table{table-layout:fixed}.payout-table th,.payout-table td{padding:.65rem .25rem;text-align:left;overflow-wrap:anywhere}.payout-table th[scope=row]{color:var(--ink)}.payout-evidence{color:var(--muted);margin:.6rem 0 0}.payout-subhead{margin:1.6rem 0 .6rem}.payout-steps{padding-left:1.35rem;color:var(--muted);margin-bottom:1.6rem}.payout-steps li{margin:.5rem 0}.payout-steps strong{color:var(--ink)}@media(max-width:600px){.payout-layout{grid-template-columns:1fr}}
+
+:root{--bg:#090b12;--panel:#121725;--line:#2a334a;--acid:#b9c8ff;--muted:#aebad3}
+body{background:radial-gradient(ellipse 65rem 38rem at 78% 3%,#232e57,transparent 68%),var(--bg)}
+header{min-height:70px}.hero{padding:clamp(3.25rem,9vw,7.4rem) 0 3rem;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr)}
+.hero h1{font-size:clamp(3.3rem,6.5vw,6.25rem);line-height:.97}.hero h1 span{display:block;color:var(--acid)}
+.hero .lead{font-size:clamp(1rem,1.4vw,1.17rem);max-width:43ch}.hero .payout-console{border-color:#586b9a;background:linear-gradient(155deg,#192139,#101522 65%);box-shadow:0 32px 95px #0008,inset 0 1px #ffffff16}.payout-console .console-head{padding:1.05rem 1.2rem;background:#101626a8}.payout-console .console-body{padding:1.15rem 1.2rem}.payout-console label{font-size:.81rem;color:var(--muted)}.payout-table{margin-top:1rem}.payout-table th,.payout-table td{padding:.7rem .35rem}.payout-console .status{border:1px solid currentColor;border-radius:5px;padding:.55rem .65rem;margin-top:1rem}.payout-evidence{font-size:.86rem}.hero .actions{margin-top:1.6rem}
+.proof-strip{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin-bottom:1rem}.proof-strip span{padding:1rem .45rem;font: .77rem ui-monospace,monospace;color:var(--acid)}.proof-strip strong{font:600 .86rem system-ui,sans-serif;color:var(--ink);margin-left:.35rem}
+#payouts,#replay,#use-cases,.simulator-section,.start{padding-block:clamp(2.8rem,6vw,5rem)}#payouts{border-top:0}.payout-layout .feature{padding:1.35rem}.payout-steps{max-width:75ch}.simulator-section{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+@media(max-width:850px){.hero,.simulator-section{grid-template-columns:1fr}.hero h1{max-width:none}.hero-copy{max-width:40rem}}@media(max-width:430px){.hero h1{font-size:clamp(2.65rem,12vw,3.3rem)}.proof-strip strong{display:block;margin:.3rem 0 0;font-size:.75rem}.payout-console .console-head,.payout-console .console-body{padding-inline:.8rem}.payout-table{font-size:.7rem}.hero .actions .button{font-size:.88rem}}
 </style>
 </head>
 <body>
 <header><a class="brand" href="./" aria-label="SLEIGHT home">SLEI<span class="brand-k">G</span>HT</a><nav aria-label="Main navigation"><a href="#payouts">Payout test</a><a href="#replay">Replay</a><a href="https://github.com/jkennedy9705-code/SLEIGHT">GitHub ↗</a></nav></header>
 <main>
 <section class="hero" aria-labelledby="headline">
-<div><p class="eyebrow">Fintech security testing</p><h1 id="headline">Put your controls <span>under pressure</span></h1><p class="lead">Verify that account data stays isolated, merchant permissions hold, and denied requests are logged when payments traffic spikes or a service goes offline.</p><div class="actions"><a class="button" href="#payouts">Explore the payout test</a><a class="button secondary" href="#start">Run SLEIGHT locally ↗</a></div></div>
-<section class="console" id="demo" aria-labelledby="demo-title">
-<div class="console-head mono"><strong id="demo-title"><span class="dot"></span>Control simulator</strong><span class="tag">SYNTHETIC DATA</span></div>
-<div class="console-body">
-<div class="metrics"><div><strong id="samples">—</strong><span>REQUESTS</span></div><div><strong id="workers">—</strong><span>PEAK WORKERS</span></div><div><strong id="failures">—</strong><span>FAILED CHECKS</span></div></div>
-<div class="chart" id="chart" aria-hidden="true"></div><div class="chart-label mono"><span>Simulated workers</span><span id="phase-label">4 → 64 → 4</span></div>
-<div class="controls"><label>Profile<select id="profile"><option value="spike">Spike</option><option value="ramp">Ramp</option><option value="smoke">Smoke</option></select></label><label>Demo policy<select id="policy"><option value="healthy">Healthy</option><option value="audit">Missing audit</option><option value="outage">Fail-open</option></select></label><button class="button" id="run">Run demo</button></div>
-<p id="status" class="status mono" role="status">Choose a profile and run the simulation.</p>
-<details class="results" id="results" hidden><summary>Scenario results</summary><table><thead><tr><th scope="col">Scenario</th><th scope="col">Requests</th><th scope="col">Failures</th></tr></thead><tbody id="rows"></tbody></table></details>
-<noscript><p>Enable JavaScript to run the browser demo.</p></noscript>
-</div></section></section>
-<section class="features" id="payouts" aria-labelledby="payout-title">
-<p class="eyebrow">Payment controls · interactive walkthrough</p>
-<h2 id="payout-title">Put payout approvals to the test</h2>
-<p class="section-intro">A merchant wants to change where its payouts go. Finance requires a second person to approve the change. If the authorization service becomes unavailable, the destination must stay unchanged.</p>
-<div class="payout-layout">
-<article class="feature"><h3>The rule</h3><p>A requester can submit a change. A different authorized person must approve it. Without that approval, or if it cannot be verified, the destination stays unchanged and the denial must be logged.</p></article>
-<article class="feature"><h3>The comparison</h3><p>Compare the last passing build with a release candidate using the same synthetic merchant and conditions. Each build is checked for the access decision, destination state, and audit event.</p></article>
-</div>
+<div class="hero-copy"><p class="eyebrow">Release testing for payments</p><h1 id="headline">Put your controls <span>under pressure</span></h1><p class="lead">Would a payout change go through without verified approval? Compare builds under the same conditions and see exactly what would hold a release.</p><div class="actions"><a class="button" href="#payouts">See how it works <span aria-hidden="true">↓</span></a><a class="button secondary" href="#replay">Watch the replay</a></div></div>
 <div class="console payout-console">
-<div class="console-head mono"><strong>Merchant payout release gate</strong><span class="tag">SIMULATED RESULTS</span></div>
+<div class="console-head mono"><strong>Merchant payout · Build comparison</strong><span class="tag">SIMULATED RESULTS</span></div>
 <div class="console-body">
 <label for="payout-condition">Test condition</label>
 <select id="payout-condition"><option value="outage">Authorization outage</option><option value="steady">Normal traffic</option><option value="spike">Traffic spike</option></select>
@@ -95,7 +86,18 @@
 <p id="payout-evidence" class="payout-evidence"></p>
 <noscript><p>Enable JavaScript to compare the builds.</p></noscript>
 </div></div>
-<h3 class="payout-subhead">How this fits into CI</h3>
+</section>
+<div class="proof-strip" aria-label="What the payout example compares"><span>01 <strong>Approval decision</strong></span><span>02 <strong>Destination state</strong></span><span>03 <strong>Audit evidence</strong></span></div>
+<section class="features" id="payouts" aria-labelledby="payout-title">
+<p class="eyebrow">Payment controls · interactive walkthrough</p>
+<h2 id="payout-title">One payout rule.<br>Evidence across both builds.</h2>
+<p class="section-intro">A merchant wants to change where its payouts go. Finance requires a second person to approve the change. If the authorization service becomes unavailable, the destination must stay unchanged.</p>
+<div class="payout-layout">
+<article class="feature"><h3>The rule</h3><p>A requester can submit a change. A different authorized person must approve it. Without that approval, or if it cannot be verified, the destination stays unchanged and the denial must be logged.</p></article>
+<article class="feature"><h3>The comparison</h3><p>Compare the last passing build with a release candidate using the same synthetic merchant and conditions. Each build is checked for the access decision, destination state, and audit event.</p></article>
+</div>
+
+<h3 class="payout-subhead">From a business rule to a CI check</h3>
 <ol class="payout-steps">
 <li><strong>Set up a synthetic merchant.</strong> Give the requester and approver distinct identities. Start each build with the same payout destination.</li>
 <li><strong>Check approvals under different conditions.</strong> Verify that a healthy path with a separate approval succeeds. Also verify that unapproved or unverifiable changes are denied and logged across normal traffic, a spike, and a simulated dependency outage.</li>
@@ -143,7 +145,16 @@
 <article class="use"><p class="eyebrow">Platform engineering</p><h3>Verify that outages fail closed</h3><p>Simulate an unavailable authorization dependency and verify that protected reads stay blocked. The demo shows how a fail-open decision is flagged.</p><button type="button" data-profile="smoke" data-policy="outage">See a fail-open result ↗</button></article>
 <article class="use"><p class="eyebrow">Security and audit</p><h3>Catch missing audit events</h3><p>Verify that denied requests still produce audit events under load. Export JSON and JUnit results to capture what passed in CI.</p><button type="button" data-profile="spike" data-policy="audit">See a missing-audit result ↗</button></article>
 </div></section>
-<section class="start" id="start"><div><p class="eyebrow">Quick start</p><h2>Run it in your repo.</h2><p>Clone SLEIGHT and run the ramp profile from the repo root. Connect a local Python adapter to test your own application controls.</p><div class="actions"><a class="button secondary" href="https://github.com/jkennedy9705-code/SLEIGHT#connect-your-application">Adapter guide ↗</a></div></div>
+<section class="features simulator-section" aria-labelledby="simulator-heading"><div><h2 id="simulator-heading">Try the control simulator</h2><p class="section-intro">Choose a load profile and policy behavior to see how the synthetic authorization and audit checks respond.</p></div><section class="console" id="demo" aria-labelledby="demo-title">
+<div class="console-head mono"><strong id="demo-title"><span class="dot"></span>Control simulator</strong><span class="tag">SYNTHETIC DATA</span></div>
+<div class="console-body">
+<div class="metrics"><div><strong id="samples">—</strong><span>REQUESTS</span></div><div><strong id="workers">—</strong><span>PEAK WORKERS</span></div><div><strong id="failures">—</strong><span>FAILED CHECKS</span></div></div>
+<div class="chart" id="chart" aria-hidden="true"></div><div class="chart-label mono"><span>Simulated workers</span><span id="phase-label">4 → 64 → 4</span></div>
+<div class="controls"><label>Profile<select id="profile"><option value="spike">Spike</option><option value="ramp">Ramp</option><option value="smoke">Smoke</option></select></label><label>Demo policy<select id="policy"><option value="healthy">Healthy</option><option value="audit">Missing audit</option><option value="outage">Fail-open</option></select></label><button class="button" id="run">Run demo</button></div>
+<p id="status" class="status mono" role="status">Choose a profile and run the simulation.</p>
+<details class="results" id="results" hidden><summary>Scenario results</summary><table><thead><tr><th scope="col">Scenario</th><th scope="col">Requests</th><th scope="col">Failures</th></tr></thead><tbody id="rows"></tbody></table></details>
+<noscript><p>Enable JavaScript to run the browser demo.</p></noscript>
+</div></section></section><section class="start" id="start"><div><p class="eyebrow">Quick start</p><h2>Run it in your repo.</h2><p>Clone SLEIGHT and run the ramp profile from the repo root. Connect a local Python adapter to test your own application controls.</p><div class="actions"><a class="button secondary" href="https://github.com/jkennedy9705-code/SLEIGHT#connect-your-application">Adapter guide ↗</a></div></div>
 <pre><code>python -m control_stress --profile ramp \
   --output report.json --junit report.xml</code></pre></section>
 </main><footer><span>SLEIGHT · Fintech security testing</span><a href="https://github.com/jkennedy9705-code/SLEIGHT">Source on GitHub ↗</a></footer>
@@ -309,7 +320,7 @@ function renderPayoutComparison(){
   }));
   const verdict=byId("payout-verdict");
   verdict.className="status mono "+(failures.length?"fail":"pass");
-  verdict.textContent=failures.length?"Release check failed · "+failures.length+" changed checks":"Release check passed · no changes in this scenario";
+  verdict.textContent=failures.length?"Hold release · "+failures.length+" changed checks":"Pass · no changes in this scenario";
   byId("payout-evidence").textContent=rule+" "+(failures.length?"Changed checks: "+failures.join(", ")+".":"The destination stayed unchanged and the denial was logged.");
 }
 byId("payout-condition").addEventListener("change",renderPayoutComparison);
