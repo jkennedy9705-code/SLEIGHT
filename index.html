@@ -62,7 +62,7 @@
 </style>
 </head>
 <body>
-<header><a class="brand" href="./" aria-label="SLEIGHT home">SLEI<span class="brand-k">G</span>HT</a><nav aria-label="Main navigation"><a href="#use-cases">Use cases</a><a href="#replay">Replay</a><a href="https://github.com/jkennedy9705-code/TRESSK">GitHub ↗</a></nav></header>
+<header><a class="brand" href="./" aria-label="SLEIGHT home">SLEI<span class="brand-k">G</span>HT</a><nav aria-label="Main navigation"><a href="#use-cases">Use cases</a><a href="#replay">Replay</a><a href="https://github.com/jkennedy9705-code/SLEIGHT">GitHub ↗</a></nav></header>
 <main>
 <section class="hero" aria-labelledby="headline">
 <div><p class="eyebrow">Fintech security testing</p><h1 id="headline">Catch the slip <span>before you ship.</span></h1><p class="lead">Verify that account data stays isolated, merchant permissions hold, and denied requests are logged when payments traffic spikes or a service goes offline.</p><div class="actions"><a class="button" href="#replay">Watch enterprise replay</a><a class="button secondary" href="#start">Run SLEIGHT locally ↗</a></div></div>
@@ -116,10 +116,10 @@
 <article class="use"><p class="eyebrow">Platform engineering</p><h3>Verify that outages fail closed</h3><p>Simulate an unavailable authorization dependency and verify that protected reads stay blocked. The demo shows how a fail-open decision is flagged.</p><button type="button" data-profile="smoke" data-policy="outage">See a fail-open result ↗</button></article>
 <article class="use"><p class="eyebrow">Security and audit</p><h3>Catch missing audit events</h3><p>Verify that denied requests still produce audit events under load. Export JSON and JUnit results to capture what passed in CI.</p><button type="button" data-profile="spike" data-policy="audit">See a missing-audit result ↗</button></article>
 </div></section>
-<section class="start" id="start"><div><p class="eyebrow">Quick start</p><h2>Run it in your repo.</h2><p>Clone SLEIGHT and run the ramp profile from the repo root. Connect a local Python adapter to test your own application controls.</p><div class="actions"><a class="button secondary" href="https://github.com/jkennedy9705-code/TRESSK#connect-your-application">Adapter guide ↗</a></div></div>
+<section class="start" id="start"><div><p class="eyebrow">Quick start</p><h2>Run it in your repo.</h2><p>Clone SLEIGHT and run the ramp profile from the repo root. Connect a local Python adapter to test your own application controls.</p><div class="actions"><a class="button secondary" href="https://github.com/jkennedy9705-code/SLEIGHT#connect-your-application">Adapter guide ↗</a></div></div>
 <pre><code>python -m control_stress --profile ramp \
   --output report.json --junit report.xml</code></pre></section>
-</main><footer><span>SLEIGHT · Fintech security testing</span><a href="https://github.com/jkennedy9705-code/TRESSK">Source on GitHub ↗</a></footer>
+</main><footer><span>SLEIGHT · Fintech security testing</span><a href="https://github.com/jkennedy9705-code/SLEIGHT">Source on GitHub ↗</a></footer>
 <script>
 const profiles={spike:[[4,100],[64,500],[4,100]],ramp:[[1,100],[8,250],[16,500],[32,750]],smoke:[[1,10]]};
 const scenarios=[["Authorized read",true,false],["Missing role",false,true],["Tenant isolation",false,true],["Dependency outage",false,true]];
