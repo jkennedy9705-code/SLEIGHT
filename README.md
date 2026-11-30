@@ -1,6 +1,8 @@
-# Faultmere
+# TRESSK
 
-<img src="assets/faultmere.png" width="240" alt="Faultmere logo">
+**Know what holds before you ship.**
+
+<img src="assets/tressk.png" width="240" alt="TRESSK logo">
 
 A dependency-free Python 3.11+ runner for stress testing application security decisions in process. The default demo runs 1,000 synthetic requests with up to 16 worker threads.
 

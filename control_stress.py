@@ -137,7 +137,7 @@ def run_profile(adapter, phases, budget, seed):
 
 
 def write_junit(report, path):
-    suite = ET.Element("testsuite", name="Faultmere")
+    suite = ET.Element("testsuite", name="TRESSK")
     total = failures = 0
     for index, phase in enumerate(report["phases"], start=1):
         for name, row in phase["scenarios"].items():

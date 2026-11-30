@@ -1,4 +1,4 @@
-name: Faultmere security control tests
+name: TRESSK security control tests
 on: [push, pull_request]
 permissions:
   contents: read
