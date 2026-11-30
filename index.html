@@ -2,29 +2,38 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; script-src 'sha256-CpzMA/oH+L0n47eWV6RbQdjiiT2uwKl2HdNdVy1xqeo='; style-src 'sha256-fZHYWqQFEcmAKlB14DCd89Vw8KYLFmqITF4YHbFYy7U='; script-src-attr 'none'; style-src-attr 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; script-src 'sha256-g/E5/OjLXB2EEWiGNYuFLTrsJLqyfg1YKr3G1hTB6ds='; style-src 'sha256-uUikZNyHvZZMsUx0gOdeRA5MTZo9djLI52MWnCQ/jcU='; script-src-attr 'none'; style-src-attr 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="VORR tests application authorization and audit controls under simulated load.">
-<meta name="theme-color" content="#0c0d0b">
+<meta name="theme-color" content="#0d0e10">
 <title>VORR — Security control testing</title>
 <style>
-:root{color-scheme:dark;--bg:#0c0d0b;--panel:#121410;--ink:#f3f4ec;--muted:#a3a89d;--line:#30342b;--acid:#d8fa72;--bad:#ffad9b}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}a{color:inherit}button,select{font:inherit}a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--acid);outline-offset:5px}header,main,footer{width:min(1200px,calc(100% - 3rem));margin:auto}header{display:flex;justify-content:space-between;align-items:center;min-height:76px;border-bottom:1px solid var(--line)}.brand{font-weight:550;letter-spacing:.34em;font-size:1.4rem;text-decoration:none}nav{display:flex;gap:1.5rem}nav a,footer a{font-size:.86rem;text-decoration:none;color:var(--muted)}nav a:hover,footer a:hover{color:var(--acid)}
-.hero{padding:clamp(4rem,9vw,8rem) 0 4rem;display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}.eyebrow,.mono,th{font-family:ui-monospace,monospace}.eyebrow{color:var(--acid);font-size:.74rem;text-transform:uppercase;letter-spacing:.13em;margin:0 0 1.2rem}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(3.2rem,7vw,7rem);line-height:.94;letter-spacing:-.085em;font-weight:620;margin-bottom:1.5rem}h1 span{color:var(--acid)}.lead{color:var(--muted);max-width:36ch;font-size:1.12rem}.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.9rem}.button{background:var(--acid);color:#111509;border:1px solid var(--acid);padding:.78rem 1rem;text-decoration:none;font-weight:720;border-radius:5px;cursor:pointer}.button.secondary{background:transparent;border-color:var(--line);color:var(--ink)}.button:hover{filter:brightness(1.1)}.button:disabled{opacity:.65;cursor:wait}
-.console{border:1px solid var(--line);background:var(--panel);border-radius:10px;overflow:hidden;box-shadow:0 25px 70px #0005}.console-head,.console-body{padding:1rem 1.15rem}.console-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;border-bottom:1px solid var(--line);font-size:.78rem}.dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--acid);margin-right:.5rem}.tag{color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:.8rem}.metrics strong{display:block;font-size:clamp(1.2rem,3vw,2rem);font-weight:550;letter-spacing:-.07em}.metrics span{color:var(--muted);font-size:.69rem}.chart{height:96px;display:flex;align-items:flex-end;gap:5px;padding:.6rem 0;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,transparent 0 23px,#272c21 23px 24px)}.bar{flex:1;height:var(--h);background:linear-gradient(to top,#495d28,var(--acid));border-radius:2px 2px 0 0}.chart-label{display:flex;justify-content:space-between;gap:.6rem;color:var(--muted);font-size:.68rem;margin:.45rem 0 1rem}.controls{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:.5rem}.controls label{font-size:.75rem;color:var(--muted)}select{display:block;width:100%;margin-top:.2rem;background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:.47rem;border-radius:4px;font-size:.8rem}.controls button{font-size:.8rem;padding:.47rem .65rem}.status{font-size:.76rem;color:var(--muted);margin:.8rem 0 0;min-height:1.2em}.status.fail,.fail{color:var(--bad)}.pass{color:var(--acid)}
+:root{color-scheme:dark;--bg:#0d0e10;--panel:#141619;--ink:#f1f2f4;--muted:#adb1bb;--line:#2d3037;--acid:#dbf89b;--bad:#ffad9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 62% 12%,#1b1e24 0%,transparent 44%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}a{color:inherit}button,select{font:inherit}a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--acid);outline-offset:5px}header,main,footer{width:min(1200px,calc(100% - 3rem));margin:auto}header{display:flex;justify-content:space-between;align-items:center;min-height:76px;border-bottom:1px solid var(--line)}.brand{font-weight:450;letter-spacing:.30em;font-size:1.45rem;text-decoration:none}nav{display:flex;gap:1.5rem}nav a,footer a{font-size:.86rem;text-decoration:none;color:var(--muted)}nav a:hover,footer a:hover{color:var(--acid)}
+.hero{padding:clamp(4rem,9vw,8rem) 0 4rem;display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}.eyebrow,.mono,th{font-family:ui-monospace,monospace}.eyebrow{color:var(--acid);font-size:.74rem;text-transform:uppercase;letter-spacing:.13em;margin:0 0 1.2rem}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(3.15rem,6.35vw,6.25rem);line-height:.98;letter-spacing:-.074em;font-weight:570;margin-bottom:1.5rem}h1 span{color:#b6bbc6}.lead{color:var(--muted);max-width:36ch;font-size:1.12rem}.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.9rem}.button{background:var(--acid);color:#111509;border:1px solid var(--acid);padding:.78rem 1rem;text-decoration:none;font-weight:720;border-radius:5px;cursor:pointer}.button.secondary{background:transparent;border-color:var(--line);color:var(--ink)}.button:hover{filter:brightness(1.1)}.button:disabled{opacity:.65;cursor:wait}
+.console{border:1px solid var(--line);background:var(--panel);border-radius:10px;overflow:hidden;box-shadow:0 28px 75px #0007,inset 0 1px #ffffff0c}.console-head,.console-body{padding:1rem 1.15rem}.console-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;border-bottom:1px solid var(--line);font-size:.78rem}.dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--acid);margin-right:.5rem}.tag{color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:.8rem}.metrics strong{display:block;font-size:clamp(1.2rem,3vw,2rem);font-weight:550;letter-spacing:-.07em}.metrics span{color:var(--muted);font-size:.69rem}.chart{height:96px;display:flex;align-items:flex-end;gap:5px;padding:.6rem 0;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,transparent 0 23px,#2a2e34 23px 24px)}.bar{flex:1;height:var(--h);background:linear-gradient(to top,#4c583b,var(--acid));border-radius:2px 2px 0 0}.chart-label{display:flex;justify-content:space-between;gap:.6rem;color:var(--muted);font-size:.68rem;margin:.45rem 0 1rem}.controls{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:.5rem}.controls label{font-size:.75rem;color:var(--muted)}select{display:block;width:100%;margin-top:.2rem;background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:.47rem;border-radius:4px;font-size:.8rem}.controls button{font-size:.8rem;padding:.47rem .65rem}.status{font-size:.76rem;color:var(--muted);margin:.8rem 0 0;min-height:1.2em}.status.fail,.fail{color:var(--bad)}.pass{color:var(--acid)}
 .results{border-top:1px solid var(--line);margin-top:.7rem;padding-top:.6rem}.results summary{cursor:pointer;color:var(--ink);font-size:.8rem}table{width:100%;border-collapse:collapse;font-size:.76rem;margin-top:.5rem}th,td{text-align:left;padding:.35rem 0;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:400}td:last-child,th:last-child{text-align:right}
 .features{padding:3rem 0;border-top:1px solid var(--line)}h2{font-size:clamp(2rem,4vw,3.6rem);line-height:1.02;letter-spacing:-.06em;font-weight:580}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.feature{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:1.25rem}.feature h3{font-size:1rem;margin-bottom:.45rem}.feature p,.start p{color:var(--muted);margin-bottom:0;font-size:.92rem}.start{border-top:1px solid var(--line);padding:3rem 0;display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:center}pre{margin:0;padding:1rem;border:1px solid var(--line);border-radius:6px;background:var(--panel);overflow:auto;color:var(--acid);font-size:.83rem}footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding:1.4rem 0;color:var(--muted);font-size:.8rem}
 @media(max-width:850px){.hero,.start{grid-template-columns:1fr}.hero{padding-top:3.5rem}.grid{grid-template-columns:1fr}.hero h1{max-width:12ch}}
 @media(max-width:400px){header,main,footer{width:calc(100% - 1.5rem)}nav{gap:.7rem}.controls{grid-template-columns:1fr 1fr}.controls button{grid-column:span 2}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.section-intro{max-width:55ch;color:var(--muted);margin:-.4rem 0 2rem}
+.use-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#111316}
+.use{padding:clamp(1.3rem,3.2vw,2.4rem);display:flex;flex-direction:column;align-items:flex-start}
+.use:nth-child(odd){border-right:1px solid var(--line)}.use:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.use .eyebrow{margin-bottom:.65rem}.use h3{font-size:clamp(1.18rem,2.1vw,1.55rem);line-height:1.2;letter-spacing:-.035em;margin-bottom:.6rem}
+.use p:not(.eyebrow){color:var(--muted);font-size:.94rem;max-width:49ch;margin-bottom:1.2rem}
+.use button{margin-top:auto;background:transparent;border:0;padding:.15rem 0;color:var(--acid);cursor:pointer;font-size:.85rem;text-align:left}
+.use button:hover{text-decoration:underline}.start .eyebrow{margin-bottom:.8rem}.start h2{margin-bottom:.8rem}
+@media(max-width:650px){.use-grid{grid-template-columns:1fr}.use:nth-child(odd){border-right:0}.use:not(:last-child){border-bottom:1px solid var(--line)}}
 </style>
 </head>
 <body>
-<header><a class="brand" href="./" aria-label="VORR home">VORR</a><nav aria-label="Main navigation"><a href="#demo">Demo</a><a href="#start">Quick start</a><a href="https://github.com/jkennedy9705-code/VORR">GitHub ↗</a></nav></header>
+<header><a class="brand" href="./" aria-label="VORR home">VORR</a><nav aria-label="Main navigation"><a href="#use-cases">Use cases</a><a href="#demo">Demo</a><a href="https://github.com/jkennedy9705-code/VORR">GitHub ↗</a></nav></header>
 <main>
 <section class="hero" aria-labelledby="headline">
-<div><p class="eyebrow">Security control testing</p><h1 id="headline">Security under <span>pressure.</span></h1><p class="lead">See whether access controls and audit trails hold as demand climbs or a dependency goes down.</p><div class="actions"><a class="button" href="#demo">Try the simulator</a><a class="button secondary" href="#start">Run VORR locally ↗</a></div></div>
+<div><p class="eyebrow">Security control testing</p><h1 id="headline">Do your security controls <span>hold under load?</span></h1><p class="lead">Verify access decisions, tenant boundaries, and audit events when traffic spikes or a dependency goes offline.</p><div class="actions"><a class="button" href="#demo">Try the simulator</a><a class="button secondary" href="#start">Run VORR locally ↗</a></div></div>
 <section class="console" id="demo" aria-labelledby="demo-title">
 <div class="console-head mono"><strong id="demo-title"><span class="dot"></span>Control simulator</strong><span class="tag">SYNTHETIC DATA</span></div>
 <div class="console-body">
@@ -35,10 +44,14 @@
 <details class="results" id="results" hidden><summary>Scenario results</summary><table><thead><tr><th scope="col">Scenario</th><th scope="col">Requests</th><th scope="col">Failures</th></tr></thead><tbody id="rows"></tbody></table></details>
 <noscript><p>Enable JavaScript to run the browser demo.</p></noscript>
 </div></section></section>
-<section class="features" aria-labelledby="controls-title"><h2 id="controls-title">What VORR checks</h2><div class="grid">
-<article class="feature"><h3>Tenant isolation</h3><p>Check that authorized reads succeed and cross-tenant requests are denied.</p></article>
-<article class="feature"><h3>Fail-closed behavior</h3><p>Check that access stays blocked when an authorization dependency goes down.</p></article>
-<article class="feature"><h3>Audit events</h3><p>Check that denied decisions are recorded and see security and latency results in CI.</p></article>
+<section class="features" id="use-cases" aria-labelledby="controls-title">
+<h2 id="controls-title">Where VORR fits</h2>
+<p class="section-intro">Use a local adapter and synthetic fixtures to turn your application’s security rules into checks you can run before release.</p>
+<div class="use-grid">
+<article class="use"><p class="eyebrow">Fintech</p><h3>Protect account data during a spike</h3><p>Model a launch-day surge and verify that readers can see their own synthetic account records while cross-account reads stay blocked.</p><button type="button" data-profile="spike" data-policy="healthy">Try the spike demo ↗</button></article>
+<article class="use"><p class="eyebrow">Multi-tenant SaaS</p><h3>Catch access regressions before release</h3><p>After changing roles or permissions, use two synthetic tenants to check that users can read their own workspace and are denied access to the other.</p><button type="button" data-profile="ramp" data-policy="healthy">Try the ramp demo ↗</button></article>
+<article class="use"><p class="eyebrow">Platform engineering</p><h3>Verify that outages fail closed</h3><p>Simulate an unavailable authorization dependency and verify that protected reads stay blocked. The demo shows how a fail-open decision is flagged.</p><button type="button" data-profile="smoke" data-policy="outage">See a fail-open result ↗</button></article>
+<article class="use"><p class="eyebrow">Security and audit</p><h3>Catch missing audit events</h3><p>Verify that denied requests still produce audit events under load. Export JSON and JUnit results to capture what passed in CI.</p><button type="button" data-profile="spike" data-policy="audit">See a missing-audit result ↗</button></article>
 </div></section>
 <section class="start" id="start"><div><p class="eyebrow">Quick start</p><h2>Run it in your repo.</h2><p>Clone VORR and run the ramp profile from the repo root. Connect a local Python adapter to test your own application controls.</p><div class="actions"><a class="button secondary" href="https://github.com/jkennedy9705-code/VORR#connect-your-application">Adapter guide ↗</a></div></div>
 <pre><code>python -m control_stress --profile ramp \
@@ -100,6 +113,16 @@ function runDemo(){
 byId("profile").addEventListener("change",reset);
 byId("policy").addEventListener("change",reset);
 byId("run").addEventListener("click",runDemo);
+for(const button of document.querySelectorAll("[data-profile]")){
+  button.addEventListener("click",()=>{
+    byId("profile").value=button.dataset.profile;
+    byId("policy").value=button.dataset.policy;
+    reset();
+    runDemo();
+    byId("run").focus({preventScroll:true});
+    byId("demo").scrollIntoView({block:"start"});
+  });
+}
 reset();
 </script>
 </body>
