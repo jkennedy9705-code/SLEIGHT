@@ -1,6 +1,6 @@
-# VORR
+# Faultmere
 
-![VORR wordmark](assets/vorr.png)
+<img src="assets/faultmere.png" width="240" alt="Faultmere logo">
 
 A dependency-free Python 3.11+ runner for stress testing application security decisions in process. The default demo runs 1,000 synthetic requests with up to 16 worker threads.
 

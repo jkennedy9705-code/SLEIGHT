@@ -1,4 +1,4 @@
-name: Security control stress test
+name: Faultmere security control tests
 on: [push, pull_request]
 permissions:
   contents: read
