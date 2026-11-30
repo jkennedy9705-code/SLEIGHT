@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'self'; object-src 'none'; frame-src 'none'; script-src 'sha256-qwC5mJVKX5wR0hph6/vcNhOxy2AGlP5brMa5Q6JD7d4='; style-src 'sha256-YFc9UmdGmieH+nlP7K5rB67wS/C3GVke9TZ5Fi/RY7E='; script-src-attr 'none'; style-src-attr 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'self'; object-src 'none'; frame-src 'none'; script-src 'sha256-dTlrqavdvBqV0BJ+RiTc/DcHK4lNtcEslYJ0DRC6uDI='; style-src 'sha256-BugoXT7RUi2yCXXuT4s2+RNkblX9xzLew6Umq6M5jZc='; script-src-attr 'none'; style-src-attr 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="SLEIGHT tests payments authorization, account isolation, and audit controls before release.">
@@ -78,16 +78,28 @@ body{background:#07090e}header{min-height:68px;border-bottom-color:#252d3e}.bran
 .release-stage{padding:clamp(2.5rem,6vw,5rem) 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(1.5rem,5vw,5rem);align-items:start}.release-stage h2{margin-bottom:1rem}.release-stage .payout-console{background:linear-gradient(155deg,#16223b,#0c111c 65%);border-color:#4c608b;box-shadow:0 18px 65px #122b603d}.release-stage .payout-console .status{border:1px solid currentColor;border-radius:6px;padding:.65rem}
 #payouts{border-top:1px solid var(--line)}.release-stage .console-head{background:#141e33}.release-stage .payout-table th:last-child{color:#b9cdff}.release-stage .payout-table td.fail{font-weight:650}
 @media(max-width:850px){.hero{min-height:0;padding:6rem 0 4.25rem}.release-stage{grid-template-columns:1fr}.hero::before{background-position:center,center,62% center}}@media(max-width:460px){.hero{padding:4.5rem 0 3rem}.hero h1{font-size:clamp(2.9rem,11vw,4rem)}.hero::before{background-image:linear-gradient(90deg,#07090ef0,#07090e65),linear-gradient(0deg,#07090e,transparent 45%),url("assets/release-hero.webp")}}
+
+.recon-stage .section-intro{margin-top:0}.recon-console .console-head{background:#141e33}.recon-console .console-body>label{color:var(--muted);font-size:.82rem}.recon-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-bottom:1rem}.recon-metrics div{padding:.72rem .42rem;background:#141e33;border:1px solid var(--line);border-radius:6px}.recon-metrics span,.recon-metrics strong{display:block}.recon-metrics span{font-size:.72rem;color:var(--muted)}.recon-metrics strong{font-size:clamp(.8rem,2vw,1.16rem);overflow-wrap:anywhere}.recon-records table{table-layout:fixed}.recon-records caption{text-align:left;color:var(--ink);margin:.6rem 0}.recon-records th,.recon-records td{padding:.5rem .2rem;overflow-wrap:anywhere}.recon-records th:last-child{width:23%}.recon-note{color:var(--muted);font-size:.85rem;margin:.7rem 0 0}.recon-note strong{color:var(--ink)}.recon-console .status{color:var(--acid)}
 </style>
 </head>
 <body>
-<header><a class="brand" href="./" aria-label="SLEIGHT home">SLEI<span class="brand-k">G</span>HT</a><nav aria-label="Main navigation"><a href="#comparison">Payout test</a><a href="#replay">Replay</a><a href="https://github.com/jkennedy9705-code/SLEIGHT">GitHub ↗</a></nav></header>
+<header><a class="brand" href="./" aria-label="SLEIGHT home">SLEI<span class="brand-k">G</span>HT</a><nav aria-label="Main navigation"><a href="#reconciliation">Reconciliation</a><a href="#comparison">Payout test</a><a href="https://github.com/jkennedy9705-code/SLEIGHT">GitHub ↗</a></nav></header>
 <main>
 <section class="hero" aria-labelledby="headline">
-<div class="hero-copy"><p class="eyebrow">Release testing for payments</p><h1 id="headline">Put your controls <span>under pressure</span></h1><p class="lead">Stress-test the rules behind merchant payouts before they reach production. See which controls hold when traffic spikes or approvals can’t be verified.</p><div class="actions"><a class="button" href="#comparison">Explore the demo <span aria-hidden="true">↓</span></a><a class="button secondary" href="#replay">Watch the replay</a></div></div>
+<div class="hero-copy"><p class="eyebrow">Reconciliation and release testing</p><h1 id="headline">Put your controls <span>under pressure</span></h1><p class="lead">Explain settlement differences with evidence from the processor, bank, and ledger. Use payment exceptions to decide what your next release needs to test.</p><div class="actions"><a class="button" href="#reconciliation">Explore reconciliation <span aria-hidden="true">↓</span></a><a class="button secondary" href="#comparison">Try the payout test</a></div></div>
 
 </section>
-<section class="release-stage" id="comparison" aria-labelledby="comparison-title"><div><p class="eyebrow">Interactive payout simulation</p><h2 id="comparison-title">See why a release would be held.</h2><p class="section-intro">Switch conditions to compare the last passing build with the candidate. Follow the approval decision, the payout destination, and the audit record.</p></div><div class="console payout-console">
+<section class="release-stage recon-stage" id="reconciliation" aria-labelledby="recon-title">
+<div><p class="eyebrow">Payments reconciliation</p><h2 id="recon-title">Trace the money. Explain the gap.</h2>
+<p class="section-intro">Compare the expected settlement with the bank deposit. Trace timing differences and missing ledger adjustments back to the records behind them.</p>
+<p class="recon-note"><strong>Reliability target</strong> · 99.9999% of verified exception classifications on a labeled dataset. The sample walkthrough does not measure this target.</p></div>
+<div class="console recon-console">
+<div class="console-head mono"><strong>Settlement review</strong><span class="tag">SYNTHETIC RECORDS</span></div>
+<div class="console-body"><div class="recon-metrics"><div><span>Expected</span><strong>$842,150</strong></div><div><span>Bank deposit</span><strong>$838,950</strong></div><div><span>Unexplained</span><strong id="recon-gap">—</strong></div></div>
+<label for="recon-evidence">Evidence available</label><select id="recon-evidence"><option value="complete">Later settlement and refund records</option><option value="missing">Later settlement record missing</option><option value="duplicate">Duplicate later settlement record</option></select>
+<div class="recon-records"><table><caption>Records behind the $3,200 difference</caption><thead><tr><th scope="col">Source</th><th scope="col">Finding</th><th scope="col">Amount</th></tr></thead><tbody id="recon-rows"></tbody></table></div>
+<p id="recon-status" class="status mono" role="status"></p><p class="recon-note">Amounts are calculated in integer cents. Unique source records are required to account for a difference. A missing ledger adjustment remains open for review.</p><noscript><p>Enable JavaScript to try the evidence scenarios.</p></noscript>
+</div></div></section><section class="release-stage" id="comparison" aria-labelledby="comparison-title"><div><p class="eyebrow">Interactive payout simulation</p><h2 id="comparison-title">See why a release would be held.</h2><p class="section-intro">Switch conditions to compare the last passing build with the candidate. Follow the approval decision, the payout destination, and the audit record.</p></div><div class="console payout-console">
 <div class="console-head mono"><strong>Merchant payout · Build comparison</strong><span class="tag">SIMULATED RESULTS</span></div>
 <div class="console-body">
 <label for="payout-condition">Test condition</label>
@@ -334,6 +346,46 @@ function renderPayoutComparison(){
 }
 byId("payout-condition").addEventListener("change",renderPayoutComparison);
 renderPayoutComparison();
+
+const settlement = Object.freeze({ expected:84215000, deposited:83895000, carryover:250000, refund:70000 });
+const settlementEvidence = {
+  complete:[{id:"SET-218", cents:250000}],
+  missing:[],
+  duplicate:[{id:"SET-218", cents:250000},{id:"SET-218", cents:250000}]
+};
+function reconcileSettlement(records){
+  const gap=settlement.expected-settlement.deposited;
+  const [record]=records;
+  const carryoverVerified=records.length===1 && record.id==="SET-218" && record.cents===settlement.carryover;
+  const timing=carryoverVerified?record.cents:0;
+  return {timing, refund:settlement.refund, unexplained:gap-timing-settlement.refund};
+}
+const settlementMoney=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2});
+const formatSettlement=cents=>settlementMoney.format(cents/100);
+function renderReconciliation(){
+  const evidence=byId("recon-evidence").value;
+  const result=reconcileSettlement(settlementEvidence[evidence]);
+  byId("recon-gap").textContent=formatSettlement(result.unexplained);
+  const rows=[
+    ["Bank deposit · DEP-217","Shortfall against expected settlement",settlement.expected-settlement.deposited],
+    ["Next batch · SET-218",result.timing?"Located in the next batch":evidence==="duplicate"?"Duplicate record · review needed":"Source record unavailable",result.timing],
+    ["Processor · REF-104","Refund found · merchant ledger adjustment missing",result.refund]
+  ];
+  byId("recon-rows").replaceChildren(...rows.map(([source,finding,amount])=>{
+    const row=document.createElement("tr");
+    for(const value of [source,finding,formatSettlement(amount)]){
+      const cell=document.createElement("td");
+      cell.textContent=value;
+      row.append(cell);
+    }
+    return row;
+  }));
+  byId("recon-status").textContent=result.unexplained
+    ?"Review required · "+formatSettlement(result.unexplained)+" still unexplained"
+    :"Difference accounted for · "+formatSettlement(result.refund)+" ledger adjustment still open";
+}
+byId("recon-evidence").addEventListener("change",renderReconciliation);
+renderReconciliation();
 </script>
 </body>
 </html>
