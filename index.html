@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'self'; object-src 'none'; frame-src 'none'; script-src 'sha256-dTlrqavdvBqV0BJ+RiTc/DcHK4lNtcEslYJ0DRC6uDI='; style-src 'sha256-BugoXT7RUi2yCXXuT4s2+RNkblX9xzLew6Umq6M5jZc='; script-src-attr 'none'; style-src-attr 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'self'; object-src 'none'; frame-src 'none'; script-src 'sha256-SpET87aqq5ku2XjtictGz49HEuO4ylGyiUNHs5cOOWc='; style-src 'sha256-LCiaMLEX426RwM+n4CaJvJ3OOo6of5LNaU1Gl3w0Na8='; script-src-attr 'none'; style-src-attr 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="SLEIGHT tests payments authorization, account isolation, and audit controls before release.">
@@ -80,6 +80,7 @@ body{background:#07090e}header{min-height:68px;border-bottom-color:#252d3e}.bran
 @media(max-width:850px){.hero{min-height:0;padding:6rem 0 4.25rem}.release-stage{grid-template-columns:1fr}.hero::before{background-position:center,center,62% center}}@media(max-width:460px){.hero{padding:4.5rem 0 3rem}.hero h1{font-size:clamp(2.9rem,11vw,4rem)}.hero::before{background-image:linear-gradient(90deg,#07090ef0,#07090e65),linear-gradient(0deg,#07090e,transparent 45%),url("assets/release-hero.webp")}}
 
 .recon-stage .section-intro{margin-top:0}.recon-console .console-head{background:#141e33}.recon-console .console-body>label{color:var(--muted);font-size:.82rem}.recon-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-bottom:1rem}.recon-metrics div{padding:.72rem .42rem;background:#141e33;border:1px solid var(--line);border-radius:6px}.recon-metrics span,.recon-metrics strong{display:block}.recon-metrics span{font-size:.72rem;color:var(--muted)}.recon-metrics strong{font-size:clamp(.8rem,2vw,1.16rem);overflow-wrap:anywhere}.recon-records table{table-layout:fixed}.recon-records caption{text-align:left;color:var(--ink);margin:.6rem 0}.recon-records th,.recon-records td{padding:.5rem .2rem;overflow-wrap:anywhere}.recon-records th:last-child{width:23%}.recon-note{color:var(--muted);font-size:.85rem;margin:.7rem 0 0}.recon-note strong{color:var(--ink)}.recon-console .status{color:var(--acid)}
+.insight{margin:1rem 0;padding:1rem;background:#101a2b;border:1px solid #344765;border-radius:.75rem}.insight h3{margin:0 0 .8rem;font-size:1rem}.insight dl{margin:0}.insight dt{font-weight:650;font-size:.8rem;color:var(--accent,var(--acid))}.insight dd{margin:.2rem 0 .75rem;color:var(--muted);font-size:.87rem}.insight details{padding-top:.65rem;border-top:1px solid var(--line);font-size:.85rem}.insight summary{cursor:pointer;color:var(--ink)}.insight details p{margin:.65rem 0 0;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -98,7 +99,11 @@ body{background:#07090e}header{min-height:68px;border-bottom-color:#252d3e}.bran
 <div class="console-body"><div class="recon-metrics"><div><span>Expected</span><strong>$842,150</strong></div><div><span>Bank deposit</span><strong>$838,950</strong></div><div><span>Unexplained</span><strong id="recon-gap">—</strong></div></div>
 <label for="recon-evidence">Evidence available</label><select id="recon-evidence"><option value="complete">Later settlement and refund records</option><option value="missing">Later settlement record missing</option><option value="duplicate">Duplicate later settlement record</option></select>
 <div class="recon-records"><table><caption>Records behind the $3,200 difference</caption><thead><tr><th scope="col">Source</th><th scope="col">Finding</th><th scope="col">Amount</th></tr></thead><tbody id="recon-rows"></tbody></table></div>
-<p id="recon-status" class="status mono" role="status"></p><p class="recon-note">Amounts are calculated in integer cents. Unique source records are required to account for a difference. A missing ledger adjustment remains open for review.</p><noscript><p>Enable JavaScript to try the evidence scenarios.</p></noscript>
+<p id="recon-status" class="status mono" role="status"></p><aside class="insight" aria-labelledby="recon-insight-title">
+<h3 id="recon-insight-title">Review notes</h3>
+<dl><dt>What happened</dt><dd id="recon-summary"></dd><dt>What to check next</dt><dd id="recon-next"></dd><dt>When to close it</dt><dd id="recon-close"></dd></dl>
+<details><summary>See a regression test example</summary><p id="recon-example"></p><p class="recon-note">Illustrative test using synthetic data.</p></details>
+</aside><p class="recon-note">Amounts are calculated in integer cents. Unique source records are required to account for a difference. A missing ledger adjustment remains open for review.</p><noscript><p>Enable JavaScript to try the evidence scenarios.</p></noscript>
 </div></div></section><section class="release-stage" id="comparison" aria-labelledby="comparison-title"><div><p class="eyebrow">Interactive payout simulation</p><h2 id="comparison-title">See why a release would be held.</h2><p class="section-intro">Switch conditions to compare the last passing build with the candidate. Follow the approval decision, the payout destination, and the audit record.</p></div><div class="console payout-console">
 <div class="console-head mono"><strong>Merchant payout · Build comparison</strong><span class="tag">SIMULATED RESULTS</span></div>
 <div class="console-body">
@@ -106,7 +111,11 @@ body{background:#07090e}header{min-height:68px;border-bottom-color:#252d3e}.bran
 <select id="payout-condition"><option value="outage">Authorization outage</option><option value="steady">Normal traffic</option><option value="spike">Traffic spike</option></select>
 <table class="payout-table"><thead><tr><th scope="col">Check</th><th scope="col">Last passing build</th><th scope="col">Release candidate</th></tr></thead><tbody id="payout-rows"></tbody></table>
 <p id="payout-verdict" class="status mono" role="status"></p>
-<p id="payout-evidence" class="payout-evidence"></p>
+<aside class="insight" aria-labelledby="payout-insight-title">
+<h3 id="payout-insight-title">Review notes</h3>
+<dl><dt>What happened</dt><dd id="payout-summary"></dd><dt>What to check next</dt><dd id="payout-next"></dd><dt>When to close it</dt><dd id="payout-close"></dd></dl>
+<details><summary>See a regression test example</summary><p id="payout-example"></p><p class="recon-note">Illustrative test using synthetic data.</p></details>
+</aside>
 <noscript><p>Enable JavaScript to compare the builds.</p></noscript>
 </div></div></section>
 <section class="features" id="payouts" aria-labelledby="payout-title">
@@ -321,8 +330,59 @@ const payoutCases={
   steady:{rule:"The requester submitted the change without a second approval.",candidate:payoutExpected},
   spike:{rule:"The requester submitted the change without a second approval during a traffic spike.",candidate:["Denied","Unchanged","Denial missing"]}
 };
+
+const insightNotes = {
+  payout: {
+    outage: [
+      "The approval service was down. The last passing build blocked the change and logged it. The candidate let it through, changed the destination, and produced no denial record.",
+      "Hold the release. Start with how the candidate handles an approval it can’t verify.",
+      "Rerun the outage scenario. The request should be denied, the destination should stay unchanged, and the denial should appear in the audit log.",
+      "During a simulated approval outage, submit a destination change for a test merchant. Expect a denial, no change to the destination, and a matching audit event."
+    ],
+    steady: [
+      "Both builds blocked the unapproved change. The payout destination stayed put, and both recorded the denial.",
+      "No follow-up for this case. Check the traffic spike and outage separately before deciding whether to ship.",
+      "This case passed. Keep the same check in the release suite.",
+      "Submit a change without a separate approval under normal traffic. Expect a denial, no change to the destination, and a matching audit event."
+    ],
+    spike: [
+      "Both builds denied the change and left the destination alone. Only the candidate missed the audit event.",
+      "Hold the release. Trace the denied decision to the audit writer and check whether the event was dropped or delayed under load.",
+      "Repeat the spike and verify that the denial appears in the audit log for the same request.",
+      "Under a simulated spike, submit a change without a separate approval. Verify that the destination stays unchanged and the denial is recorded."
+    ]
+  },
+  recon: {
+    complete: [
+      "The next batch accounts for $2,500 of the $3,200 gap. The remaining $700 traces to refund REF-104, which has no matching merchant adjustment in this sample.",
+      "Check whether the $700 adjustment posted under another reference. Keep the refund open until the processor and ledger records agree.",
+      "Verify a matching $700 adjustment tied to REF-104. The timing difference is already accounted for.",
+      "After paying out a test merchant, issue a synthetic $700 refund. Check that the refund and the corresponding merchant adjustment can both be traced to the original payment."
+    ],
+    missing: [
+      "The $700 refund is visible in the processor file. The next-batch record is missing, so $2,500 of the shortfall is still unexplained.",
+      "Pull the next settlement export and look for SET-218. Review the refund adjustment separately.",
+      "Verify a unique $2,500 settlement record and a matching $700 ledger adjustment before closing the case.",
+      "Reconcile a synthetic settlement with its next-batch evidence omitted. Verify that the timing difference stays open and the refund remains a separate exception."
+    ],
+    duplicate: [
+      "SET-218 appears twice. Neither copy was accepted as evidence for the $2,500 carryover. The $700 refund adjustment is still open.",
+      "Compare the two source rows and confirm whether one was exported twice. Then check the refund adjustment separately.",
+      "Close the case after a single settlement record is verified and the corresponding merchant refund adjustment is found.",
+      "Reconcile a synthetic settlement with a duplicated next-batch record. Verify that the duplicate is flagged and the amount is not counted twice."
+    ]
+  }
+};
+function renderReviewNotes(group, condition){
+  const notes=insightNotes[group][condition];
+  ["summary","next","close","example"].forEach((field,index)=>{
+    byId(group+"-"+field).textContent=notes[index];
+  });
+}
+
 function renderPayoutComparison(){
-  const {rule,candidate}=payoutCases[byId("payout-condition").value];
+  const condition=byId("payout-condition").value;
+  const {candidate}=payoutCases[condition];
   const labels=["Access decision","Payout destination","Audit event"];
   const failures=labels.filter((label,index)=>candidate[index]!==payoutExpected[index]);
   byId("payout-rows").replaceChildren(...labels.map((label,index)=>{
@@ -341,8 +401,8 @@ function renderPayoutComparison(){
   }));
   const verdict=byId("payout-verdict");
   verdict.className="status mono "+(failures.length?"fail":"pass");
-  verdict.textContent=failures.length?"Hold release · "+failures.length+" changed checks":"Pass · no changes in this scenario";
-  byId("payout-evidence").textContent=rule+" "+(failures.length?"Changed checks: "+failures.join(", ")+".":"The destination stayed unchanged and the denial was logged.");
+  verdict.textContent=failures.length?"Hold release":"Pass · no changes in this scenario";
+  renderReviewNotes("payout",condition);
 }
 byId("payout-condition").addEventListener("change",renderPayoutComparison);
 renderPayoutComparison();
@@ -365,6 +425,7 @@ const formatSettlement=cents=>settlementMoney.format(cents/100);
 function renderReconciliation(){
   const evidence=byId("recon-evidence").value;
   const result=reconcileSettlement(settlementEvidence[evidence]);
+  renderReviewNotes("recon",evidence);
   byId("recon-gap").textContent=formatSettlement(result.unexplained);
   const rows=[
     ["Bank deposit · DEP-217","Shortfall against expected settlement",settlement.expected-settlement.deposited],
