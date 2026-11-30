@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; script-src 'sha256-/2AcZG3TXH+fwTWzmYtj+WZkDcUnm3AcHlHmVgYZzVE='; style-src 'sha256-AiMhr7wBwyBGWKhxA+dILucyNNJ5OZit9mZxs8skdsU='; script-src-attr 'none'; style-src-attr 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; script-src 'sha256-XqJMzfXeu1OgPRLj8ekFZQUeVJGmpQxLjNrclgGlp6M='; style-src 'sha256-PUzKx9BxQj7MRX3hqMRURhGhlaYOzbzO/tO9SQDbukk='; script-src-attr 'none'; style-src-attr 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="SLEIGHT tests payments authorization, account isolation, and audit controls before release.">
@@ -59,13 +59,14 @@
 .brand{display:inline-flex;align-items:center;gap:.65rem;text-transform:uppercase;letter-spacing:.14em;font-size:1.12rem;font-weight:650}
 @media(max-width:350px){header nav{gap:.45rem}header nav a{font-size:.74rem}.brand{font-size:.9rem}}
 .brand{gap:0}.brand-k{color:var(--acid)}
+.payout-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0 0 1rem}.payout-console select{max-width:25rem}.payout-table{table-layout:fixed}.payout-table th,.payout-table td{padding:.65rem .25rem;text-align:left;overflow-wrap:anywhere}.payout-table th[scope=row]{color:var(--ink)}.payout-evidence{color:var(--muted);margin:.6rem 0 0}.payout-subhead{margin:1.6rem 0 .6rem}.payout-steps{padding-left:1.35rem;color:var(--muted);margin-bottom:1.6rem}.payout-steps li{margin:.5rem 0}.payout-steps strong{color:var(--ink)}@media(max-width:600px){.payout-layout{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><a class="brand" href="./" aria-label="SLEIGHT home">SLEI<span class="brand-k">G</span>HT</a><nav aria-label="Main navigation"><a href="#use-cases">Use cases</a><a href="#replay">Replay</a><a href="https://github.com/jkennedy9705-code/SLEIGHT">GitHub ↗</a></nav></header>
+<header><a class="brand" href="./" aria-label="SLEIGHT home">SLEI<span class="brand-k">G</span>HT</a><nav aria-label="Main navigation"><a href="#payouts">Payout test</a><a href="#replay">Replay</a><a href="https://github.com/jkennedy9705-code/SLEIGHT">GitHub ↗</a></nav></header>
 <main>
 <section class="hero" aria-labelledby="headline">
-<div><p class="eyebrow">Fintech security testing</p><h1 id="headline">Put your controls <span>under pressure</span></h1><p class="lead">Verify that account data stays isolated, merchant permissions hold, and denied requests are logged when payments traffic spikes or a service goes offline.</p><div class="actions"><a class="button" href="#replay">Watch enterprise replay</a><a class="button secondary" href="#start">Run SLEIGHT locally ↗</a></div></div>
+<div><p class="eyebrow">Fintech security testing</p><h1 id="headline">Put your controls <span>under pressure</span></h1><p class="lead">Verify that account data stays isolated, merchant permissions hold, and denied requests are logged when payments traffic spikes or a service goes offline.</p><div class="actions"><a class="button" href="#payouts">Explore the payout test</a><a class="button secondary" href="#start">Run SLEIGHT locally ↗</a></div></div>
 <section class="console" id="demo" aria-labelledby="demo-title">
 <div class="console-head mono"><strong id="demo-title"><span class="dot"></span>Control simulator</strong><span class="tag">SYNTHETIC DATA</span></div>
 <div class="console-body">
@@ -76,6 +77,32 @@
 <details class="results" id="results" hidden><summary>Scenario results</summary><table><thead><tr><th scope="col">Scenario</th><th scope="col">Requests</th><th scope="col">Failures</th></tr></thead><tbody id="rows"></tbody></table></details>
 <noscript><p>Enable JavaScript to run the browser demo.</p></noscript>
 </div></section></section>
+<section class="features" id="payouts" aria-labelledby="payout-title">
+<p class="eyebrow">Payment controls · interactive walkthrough</p>
+<h2 id="payout-title">Put payout approvals to the test</h2>
+<p class="section-intro">A merchant wants to change where its payouts go. Finance requires a second person to approve the change. If the authorization service becomes unavailable, the destination must stay unchanged.</p>
+<div class="payout-layout">
+<article class="feature"><h3>The rule</h3><p>A requester can submit a change. A different authorized person must approve it. Without that approval, or if it cannot be verified, the destination stays unchanged and the denial must be logged.</p></article>
+<article class="feature"><h3>The comparison</h3><p>Compare the last passing build with a release candidate using the same synthetic merchant and conditions. Each build is checked for the access decision, destination state, and audit event.</p></article>
+</div>
+<div class="console payout-console">
+<div class="console-head mono"><strong>Merchant payout release gate</strong><span class="tag">SIMULATED RESULTS</span></div>
+<div class="console-body">
+<label for="payout-condition">Test condition</label>
+<select id="payout-condition"><option value="outage">Authorization outage</option><option value="steady">Normal traffic</option><option value="spike">Traffic spike</option></select>
+<table class="payout-table"><thead><tr><th scope="col">Check</th><th scope="col">Last passing build</th><th scope="col">Release candidate</th></tr></thead><tbody id="payout-rows"></tbody></table>
+<p id="payout-verdict" class="status mono" role="status"></p>
+<p id="payout-evidence" class="payout-evidence"></p>
+<noscript><p>Enable JavaScript to compare the builds.</p></noscript>
+</div></div>
+<h3 class="payout-subhead">How this fits into CI</h3>
+<ol class="payout-steps">
+<li><strong>Set up a synthetic merchant.</strong> Give the requester and approver distinct identities. Start each build with the same payout destination.</li>
+<li><strong>Check approvals under different conditions.</strong> Verify that a healthy path with a separate approval succeeds. Also verify that unapproved or unverifiable changes are denied and logged across normal traffic, a spike, and a simulated dependency outage.</li>
+<li><strong>Use the evidence to make the release decision.</strong> A proposed check would fail CI if the decision, payout state, or audit event diverged from the expected result. Compare the builds to see which behavior changed.</li>
+</ol>
+<p class="section-intro">This walkthrough illustrates a proposed payout-specific test pack. The current Python runner supports synthetic load profiles and authorization and audit assertions through a local adapter.</p>
+</section>
 <section class="replay" id="replay" aria-labelledby="replay-title">
 <h2 id="replay-title">A traffic spike at enterprise scale</h2>
 <p class="section-intro">Watch a release engineer at Aster Clearing, a fictional payments company, trace an authorization outage and check the release gate.</p>
@@ -255,6 +282,38 @@ play.addEventListener("click",()=>{
 });
 window.addEventListener("resize",()=>renderOperator(replayPosition));
 renderReplay(0);
+
+const payoutExpected=["Denied","Unchanged","Denial recorded"];
+const payoutCases={
+  outage:{rule:"Approval could not be verified during a simulated outage.",candidate:["Allowed","Changed","Denial missing"]},
+  steady:{rule:"The requester submitted the change without a second approval.",candidate:payoutExpected},
+  spike:{rule:"The requester submitted the change without a second approval during a traffic spike.",candidate:["Denied","Unchanged","Denial missing"]}
+};
+function renderPayoutComparison(){
+  const {rule,candidate}=payoutCases[byId("payout-condition").value];
+  const labels=["Access decision","Payout destination","Audit event"];
+  const failures=labels.filter((label,index)=>candidate[index]!==payoutExpected[index]);
+  byId("payout-rows").replaceChildren(...labels.map((label,index)=>{
+    const row=document.createElement("tr");
+    const name=document.createElement("th");
+    name.scope="row";
+    name.textContent=label;
+    row.append(name);
+    for(const value of [payoutExpected[index],candidate[index]]){
+      const cell=document.createElement("td");
+      cell.textContent=value;
+      row.append(cell);
+    }
+    if(candidate[index]!==payoutExpected[index])row.lastChild.className="fail";
+    return row;
+  }));
+  const verdict=byId("payout-verdict");
+  verdict.className="status mono "+(failures.length?"fail":"pass");
+  verdict.textContent=failures.length?"Release check failed · "+failures.length+" changed checks":"Release check passed · no changes in this scenario";
+  byId("payout-evidence").textContent=rule+" "+(failures.length?"Changed checks: "+failures.join(", ")+".":"The destination stayed unchanged and the denial was logged.");
+}
+byId("payout-condition").addEventListener("change",renderPayoutComparison);
+renderPayoutComparison();
 </script>
 </body>
 </html>
