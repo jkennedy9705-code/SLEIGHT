@@ -38,4 +38,22 @@ Return `Decision(allowed=<bool>, audited=<bool>)` using the observed application
 python -m control_stress --adapter my_adapter:evaluate --output report.json
 ```
 
-The included GitHub Actions workflow runs the demo and attaches its JSON report. Point the workflow at your adapter to gate changes against your application's policy. The runner measures whichever controls your adapter invokes. End-to-end deployment behavior and external service performance are outside its scope.
+The included GitHub Actions workflow runs the regression suite and ramp profile, then attaches JSON and JUnit reports. Point the workflow at your adapter to gate changes against your application's policy. The runner measures whichever controls your adapter invokes. End-to-end deployment behavior and external service performance are outside its scope.
+
+## Load profiles and CI reports
+
+| Profile | Workers by phase | Synthetic requests |
+| --- | --- | --- |
+| `smoke` | 1 | 40 |
+| `ramp` | 1 → 8 → 16 → 32 | 6,400 |
+| `spike` | 4 → 64 → 4 | 2,800 |
+
+```bash
+python -m control_stress --profile spike --seed 42 --output report.json --junit report.xml
+python -m unittest -v
+```
+
+The seed controls scenario order. Thread scheduling and latency vary by run. A profile reports
+latency through p99, per-phase throughput, and whether each scenario stayed within its p95
+budget. Throughput includes worker scheduling and result collection. Each phase completes
+before the next starts. Set timeouts in any local dependency adapters you control.
