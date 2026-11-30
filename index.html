@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; script-src 'sha256-qwC5mJVKX5wR0hph6/vcNhOxy2AGlP5brMa5Q6JD7d4='; style-src 'sha256-gifFmQ9W9mUcqrbOLC3l4uo8FCmFsZO0mn/SOrgWF+c='; script-src-attr 'none'; style-src-attr 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'self'; object-src 'none'; frame-src 'none'; script-src 'sha256-qwC5mJVKX5wR0hph6/vcNhOxy2AGlP5brMa5Q6JD7d4='; style-src 'sha256-YFc9UmdGmieH+nlP7K5rB67wS/C3GVke9TZ5Fi/RY7E='; script-src-attr 'none'; style-src-attr 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="SLEIGHT tests payments authorization, account isolation, and audit controls before release.">
@@ -69,14 +69,25 @@ header{min-height:70px}.hero{padding:clamp(3.25rem,9vw,7.4rem) 0 3rem;grid-templ
 .proof-strip{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin-bottom:1rem}.proof-strip span{padding:1rem .45rem;font: .77rem ui-monospace,monospace;color:var(--acid)}.proof-strip strong{font:600 .86rem system-ui,sans-serif;color:var(--ink);margin-left:.35rem}
 #payouts,#replay,#use-cases,.simulator-section,.start{padding-block:clamp(2.8rem,6vw,5rem)}#payouts{border-top:0}.payout-layout .feature{padding:1.35rem}.payout-steps{max-width:75ch}.simulator-section{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
 @media(max-width:850px){.hero,.simulator-section{grid-template-columns:1fr}.hero h1{max-width:none}.hero-copy{max-width:40rem}}@media(max-width:430px){.hero h1{font-size:clamp(2.65rem,12vw,3.3rem)}.proof-strip strong{display:block;margin:.3rem 0 0;font-size:.75rem}.payout-console .console-head,.payout-console .console-body{padding-inline:.8rem}.payout-table{font-size:.7rem}.hero .actions .button{font-size:.88rem}}
+
+:root{--bg:#07090e;--panel:#0e1420;--line:#293349;--accent:#83aaff;--acid:#aabfff;--ink:#f4f7ff}
+body{background:#07090e}header{min-height:68px;border-bottom-color:#252d3e}.brand{font-size:1.05rem;letter-spacing:.22em}
+.hero{position:relative;isolation:isolate;display:block;min-height:580px;padding:clamp(5rem,12vw,10rem) 0 5rem;overflow:clip}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#07090e 0%,#07090ecc 22%,transparent 82%),linear-gradient(0deg,#07090e 1%,transparent 35%),url("assets/release-hero.webp") center right/cover no-repeat}
+.hero h1{font-size:clamp(3.35rem,8.5vw,8rem);letter-spacing:-.085em;line-height:.92;margin-bottom:1.4rem}.hero h1 span{color:#a7c3ff}.hero-copy{max-width:48rem}.hero .lead{color:#ccd6ea;text-shadow:0 1px 10px #07090e}.hero .button{background:#eaf0ff;border-color:#eaf0ff}.hero .secondary{color:#f4f7ff;background:#131d31b5;border-color:#52617d}
+.release-stage{padding:clamp(2.5rem,6vw,5rem) 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(1.5rem,5vw,5rem);align-items:start}.release-stage h2{margin-bottom:1rem}.release-stage .payout-console{background:linear-gradient(155deg,#16223b,#0c111c 65%);border-color:#4c608b;box-shadow:0 18px 65px #122b603d}.release-stage .payout-console .status{border:1px solid currentColor;border-radius:6px;padding:.65rem}
+#payouts{border-top:1px solid var(--line)}.release-stage .console-head{background:#141e33}.release-stage .payout-table th:last-child{color:#b9cdff}.release-stage .payout-table td.fail{font-weight:650}
+@media(max-width:850px){.hero{min-height:0;padding:6rem 0 4.25rem}.release-stage{grid-template-columns:1fr}.hero::before{background-position:center,center,62% center}}@media(max-width:460px){.hero{padding:4.5rem 0 3rem}.hero h1{font-size:clamp(2.9rem,11vw,4rem)}.hero::before{background-image:linear-gradient(90deg,#07090ef0,#07090e65),linear-gradient(0deg,#07090e,transparent 45%),url("assets/release-hero.webp")}}
 </style>
 </head>
 <body>
-<header><a class="brand" href="./" aria-label="SLEIGHT home">SLEI<span class="brand-k">G</span>HT</a><nav aria-label="Main navigation"><a href="#payouts">Payout test</a><a href="#replay">Replay</a><a href="https://github.com/jkennedy9705-code/SLEIGHT">GitHub ↗</a></nav></header>
+<header><a class="brand" href="./" aria-label="SLEIGHT home">SLEI<span class="brand-k">G</span>HT</a><nav aria-label="Main navigation"><a href="#comparison">Payout test</a><a href="#replay">Replay</a><a href="https://github.com/jkennedy9705-code/SLEIGHT">GitHub ↗</a></nav></header>
 <main>
 <section class="hero" aria-labelledby="headline">
-<div class="hero-copy"><p class="eyebrow">Release testing for payments</p><h1 id="headline">Put your controls <span>under pressure</span></h1><p class="lead">Would a payout change go through without verified approval? Compare builds under the same conditions and see exactly what would hold a release.</p><div class="actions"><a class="button" href="#payouts">See how it works <span aria-hidden="true">↓</span></a><a class="button secondary" href="#replay">Watch the replay</a></div></div>
-<div class="console payout-console">
+<div class="hero-copy"><p class="eyebrow">Release testing for payments</p><h1 id="headline">Put your controls <span>under pressure</span></h1><p class="lead">Stress-test the rules behind merchant payouts before they reach production. See which controls hold when traffic spikes or approvals can’t be verified.</p><div class="actions"><a class="button" href="#comparison">Explore the demo <span aria-hidden="true">↓</span></a><a class="button secondary" href="#replay">Watch the replay</a></div></div>
+
+</section>
+<section class="release-stage" id="comparison" aria-labelledby="comparison-title"><div><p class="eyebrow">Interactive payout simulation</p><h2 id="comparison-title">See why a release would be held.</h2><p class="section-intro">Switch conditions to compare the last passing build with the candidate. Follow the approval decision, the payout destination, and the audit record.</p></div><div class="console payout-console">
 <div class="console-head mono"><strong>Merchant payout · Build comparison</strong><span class="tag">SIMULATED RESULTS</span></div>
 <div class="console-body">
 <label for="payout-condition">Test condition</label>
@@ -85,9 +96,7 @@ header{min-height:70px}.hero{padding:clamp(3.25rem,9vw,7.4rem) 0 3rem;grid-templ
 <p id="payout-verdict" class="status mono" role="status"></p>
 <p id="payout-evidence" class="payout-evidence"></p>
 <noscript><p>Enable JavaScript to compare the builds.</p></noscript>
-</div></div>
-</section>
-<div class="proof-strip" aria-label="What the payout example compares"><span>01 <strong>Approval decision</strong></span><span>02 <strong>Destination state</strong></span><span>03 <strong>Audit evidence</strong></span></div>
+</div></div></section>
 <section class="features" id="payouts" aria-labelledby="payout-title">
 <p class="eyebrow">Payment controls · interactive walkthrough</p>
 <h2 id="payout-title">One payout rule.<br>Evidence across both builds.</h2>
