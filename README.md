@@ -1,6 +1,6 @@
 # SLEIGHT
 
-**Catch the slip before you ship.**
+**Put your controls under pressure**
 
 <img src="assets/sleight.jpg" width="240" alt="SLEIGHT logo">
 
