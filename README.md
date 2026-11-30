@@ -1,10 +1,10 @@
-# TRESSK
+# SLEIGHT
 
-**Know what holds before you ship.**
+**Catch the slip before you ship.**
 
-<img src="assets/tressk.png" width="240" alt="TRESSK logo">
+<img src="assets/sleight.jpg" width="240" alt="SLEIGHT logo">
 
-A dependency-free Python 3.11+ runner for stress testing application security decisions in process. The default demo runs 1,000 synthetic requests with up to 16 worker threads.
+SLEIGHT is a dependency-free Python 3.11+ test runner for fintech engineering teams. Use synthetic fixtures to check whether account access, merchant isolation, and audit logging hold under load or during an authorization outage. The default demo runs 1,000 synthetic requests with up to 16 worker threads.
 
 ```bash
 python -m control_stress --workers 16 --rounds 250 --output report.json

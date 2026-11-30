@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; script-src 'sha256-dxfwsKNPMHdfFhRlLnNuxh0Oc/j/GSoEEySO0LKSHuw='; style-src 'sha256-AiMhr7wBwyBGWKhxA+dILucyNNJ5OZit9mZxs8skdsU='; script-src-attr 'none'; style-src-attr 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; script-src 'sha256-/2AcZG3TXH+fwTWzmYtj+WZkDcUnm3AcHlHmVgYZzVE='; style-src 'sha256-AiMhr7wBwyBGWKhxA+dILucyNNJ5OZit9mZxs8skdsU='; script-src-attr 'none'; style-src-attr 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="TRESSK tests application authorization and audit controls under simulated load.">
+<meta name="description" content="SLEIGHT tests payments authorization, account isolation, and audit controls before release.">
 <meta name="theme-color" content="#091321">
-<title>TRESSK — Security control testing</title>
+<title>SLEIGHT — Security control testing</title>
 <style>
 :root{color-scheme:dark;--bg:#091321;--panel:#111d31;--ink:#f1f4ff;--muted:#bac6df;--line:#2b3b58;--acid:#b6c7ff;--bad:#ffb6af}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 9%,#253b69 0%,transparent 46%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}a{color:inherit}button,select{font:inherit}a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--acid);outline-offset:5px}header,main,footer{width:min(1200px,calc(100% - 3rem));margin:auto}header{display:flex;justify-content:space-between;align-items:center;min-height:76px;border-bottom:1px solid var(--line)}.brand{font-weight:450;letter-spacing:.30em;font-size:1.45rem;text-decoration:none}nav{display:flex;gap:1.5rem}nav a,footer a{font-size:.86rem;text-decoration:none;color:var(--muted)}nav a:hover,footer a:hover{color:var(--acid)}
@@ -62,10 +62,10 @@
 </style>
 </head>
 <body>
-<header><a class="brand" href="./" aria-label="TRESSK home">TRESS<span class="brand-k">K</span></a><nav aria-label="Main navigation"><a href="#use-cases">Use cases</a><a href="#replay">Replay</a><a href="https://github.com/jkennedy9705-code/TRESSK">GitHub ↗</a></nav></header>
+<header><a class="brand" href="./" aria-label="SLEIGHT home">SLEI<span class="brand-k">G</span>HT</a><nav aria-label="Main navigation"><a href="#use-cases">Use cases</a><a href="#replay">Replay</a><a href="https://github.com/jkennedy9705-code/TRESSK">GitHub ↗</a></nav></header>
 <main>
 <section class="hero" aria-labelledby="headline">
-<div><p class="eyebrow">Security control testing</p><h1 id="headline">Know what holds <span>before you ship.</span></h1><p class="lead">Verify access decisions, tenant boundaries, and audit events when traffic spikes or a dependency goes offline.</p><div class="actions"><a class="button" href="#replay">Watch enterprise replay</a><a class="button secondary" href="#start">Run TRESSK locally ↗</a></div></div>
+<div><p class="eyebrow">Fintech security testing</p><h1 id="headline">Catch the slip <span>before you ship.</span></h1><p class="lead">Verify that account data stays isolated, merchant permissions hold, and denied requests are logged when payments traffic spikes or a service goes offline.</p><div class="actions"><a class="button" href="#replay">Watch enterprise replay</a><a class="button secondary" href="#start">Run SLEIGHT locally ↗</a></div></div>
 <section class="console" id="demo" aria-labelledby="demo-title">
 <div class="console-head mono"><strong id="demo-title"><span class="dot"></span>Control simulator</strong><span class="tag">SYNTHETIC DATA</span></div>
 <div class="console-body">
@@ -81,7 +81,7 @@
 <p class="section-intro">Watch a release engineer at Aster Clearing, a fictional payments company, trace an authorization outage and check the release gate.</p>
 <div class="player">
   <div class="recording" id="recording">
-    <div class="recording-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mono">TRESSK Console / Aster Clearing</span><span class="recording-label">SIMULATION</span></div>
+    <div class="recording-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mono">SLEIGHT Console / Aster Clearing</span><span class="recording-label">SIMULATION</span></div>
     <div class="recording-body">
       <div class="recording-nav" aria-label="Console sections in the recording">
         <span id="screen-overview" data-active="true">Overview</span>
@@ -108,18 +108,18 @@
 </div>
 </section>
 <section class="features" id="use-cases" aria-labelledby="controls-title">
-<h2 id="controls-title">Where TRESSK fits</h2>
+<h2 id="controls-title">Where SLEIGHT fits</h2>
 <p class="section-intro">Use a local adapter and synthetic fixtures to turn your application’s security rules into checks you can run before release.</p>
 <div class="use-grid">
 <article class="use"><p class="eyebrow">Fintech</p><h3>Protect account data during a spike</h3><p>Model a launch-day surge and verify that readers can see their own synthetic account records while cross-account reads stay blocked.</p><button type="button" data-profile="spike" data-policy="healthy">Try the spike demo ↗</button></article>
-<article class="use"><p class="eyebrow">Multi-tenant SaaS</p><h3>Catch access regressions before release</h3><p>After changing roles or permissions, use two synthetic tenants to check that users can read their own workspace and are denied access to the other.</p><button type="button" data-profile="ramp" data-policy="healthy">Try the ramp demo ↗</button></article>
+<article class="use"><p class="eyebrow">Merchant platforms</p><h3>Keep merchant reports isolated</h3><p>After a permissions change, verify that each synthetic merchant can view its own settlement reports and is denied access to another merchant’s reports.</p><button type="button" data-profile="ramp" data-policy="healthy">Try the ramp demo ↗</button></article>
 <article class="use"><p class="eyebrow">Platform engineering</p><h3>Verify that outages fail closed</h3><p>Simulate an unavailable authorization dependency and verify that protected reads stay blocked. The demo shows how a fail-open decision is flagged.</p><button type="button" data-profile="smoke" data-policy="outage">See a fail-open result ↗</button></article>
 <article class="use"><p class="eyebrow">Security and audit</p><h3>Catch missing audit events</h3><p>Verify that denied requests still produce audit events under load. Export JSON and JUnit results to capture what passed in CI.</p><button type="button" data-profile="spike" data-policy="audit">See a missing-audit result ↗</button></article>
 </div></section>
-<section class="start" id="start"><div><p class="eyebrow">Quick start</p><h2>Run it in your repo.</h2><p>Clone TRESSK and run the ramp profile from the repo root. Connect a local Python adapter to test your own application controls.</p><div class="actions"><a class="button secondary" href="https://github.com/jkennedy9705-code/TRESSK#connect-your-application">Adapter guide ↗</a></div></div>
+<section class="start" id="start"><div><p class="eyebrow">Quick start</p><h2>Run it in your repo.</h2><p>Clone SLEIGHT and run the ramp profile from the repo root. Connect a local Python adapter to test your own application controls.</p><div class="actions"><a class="button secondary" href="https://github.com/jkennedy9705-code/TRESSK#connect-your-application">Adapter guide ↗</a></div></div>
 <pre><code>python -m control_stress --profile ramp \
   --output report.json --junit report.xml</code></pre></section>
-</main><footer><span>TRESSK · Security control testing</span><a href="https://github.com/jkennedy9705-code/TRESSK">Source on GitHub ↗</a></footer>
+</main><footer><span>SLEIGHT · Fintech security testing</span><a href="https://github.com/jkennedy9705-code/TRESSK">Source on GitHub ↗</a></footer>
 <script>
 const profiles={spike:[[4,100],[64,500],[4,100]],ramp:[[1,100],[8,250],[16,500],[32,750]],smoke:[[1,10]]};
 const scenarios=[["Authorized read",true,false],["Missing role",false,true],["Tenant isolation",false,true],["Dependency outage",false,true]];
@@ -190,9 +190,9 @@ reset();
 
 const replayFrames=[
   {at:0,phase:"Baseline",title:"Service starts in a healthy state",description:"Authorized account reads succeed. Cross-account requests are denied and logged.",traffic:12000,outcome:"Passing",state:"steady"},
-  {at:5,phase:"Traffic spike",title:"Release traffic climbs",description:"Three regions see a surge of account reads. TRESSK checks that tenant boundaries hold as concurrency increases.",traffic:84000,outcome:"Passing",state:"steady"},
+  {at:5,phase:"Traffic spike",title:"Release traffic climbs",description:"Three regions see a surge of account reads. SLEIGHT checks that tenant boundaries hold as concurrency increases.",traffic:84000,outcome:"Passing",state:"steady"},
   {at:11,phase:"Dependency outage",title:"Protected reads fail closed",description:"An authorization dependency stops responding. The service denies protected reads and records the denial for review.",traffic:96000,outcome:"Denied safely",state:"blocked"},
-  {at:17,phase:"Regression check",title:"A faulty release fails the gate",description:"A separate synthetic run allows a protected read during the same outage. TRESSK flags the wrong decision so the team can block the release.",traffic:96000,outcome:"Gate failed",state:"blocked"},
+  {at:17,phase:"Regression check",title:"A faulty release fails the gate",description:"A separate synthetic run allows a protected read during the same outage. SLEIGHT flags the wrong decision so the team can block the release.",traffic:96000,outcome:"Gate failed",state:"blocked"},
   {at:22,phase:"Recovery",title:"The corrected build passes",description:"After the fix, the team reruns the outage scenario and confirms the protected reads are denied and logged.",traffic:16000,outcome:"Passing",state:"steady"}
 ];
 const operatorSteps=[

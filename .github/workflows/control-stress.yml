@@ -1,4 +1,4 @@
-name: TRESSK security control tests
+name: SLEIGHT security control tests
 on: [push, pull_request]
 permissions:
   contents: read
