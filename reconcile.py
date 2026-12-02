@@ -2,7 +2,6 @@
 import argparse
 import csv
 from contextlib import ExitStack, closing
-from heapq import merge
 import json
 from itertools import groupby
 from operator import itemgetter
@@ -70,13 +69,34 @@ def load_source(db, source, path, counts):
                        read_records(stream, source, counts))
 
 
-def ordered_groups(records):
-    for (reference, source), group in groupby(records, key=itemgetter(0, 1)):
-        _, _, currency, amount, first = next(group)
+def source_groups(records):
+    for reference, group in groupby(records, key=itemgetter(0)):
+        _, source, currency, amount, first = next(group)
         count, last = 1, first
         for _, _, _, _, last in group:
             count += 1
         yield reference, source, count, currency, amount, first, last
+
+
+def merge_sources(inputs):
+    # Use one lookahead per source. Most references occur in all three files.
+    streams = [source_groups(records) for records in inputs]
+    current = [next(stream, None) for stream in streams]
+    while current[0] is not None or current[1] is not None or current[2] is not None:
+        processor, bank, ledger = current
+        if (processor and bank and ledger
+                and processor[0] == bank[0] == ledger[0]):
+            yield processor[0], current
+            current = [next(stream, None) for stream in streams]
+            continue
+
+        reference = min(row[0] for row in current if row is not None)
+        entries = []
+        for index, row in enumerate(current):
+            if row is not None and row[0] == reference:
+                entries.append(row)
+                current[index] = next(streams[index], None)
+        yield reference, entries
 
 
 def classify(summaries):
@@ -98,14 +118,13 @@ def classify(summaries):
 
 def scan(groups, stream):
     counts = {"matched": 0}
-    for reference, group in groupby(groups, key=itemgetter(0)):
-        entries = list(group)
+    for reference, entries in groups:
         if (len(entries) == 3 and entries[0][2] == entries[1][2] == entries[2][2] == 1
                 and entries[0][3:5] == entries[1][3:5] == entries[2][3:5]):
             counts["matched"] += 1
             continue
         summaries = {}
-        for _, source, count, currency, amount, first, last in entries:
+        for _, source, count, currency, amount, first, last in sorted(entries, key=itemgetter(1)):
             evidence = {"count": count, "first_line": first, "last_line": last}
             if count == 1:
                 evidence.update(currency=currency, amount_minor=amount)
@@ -142,7 +161,7 @@ def reconcile(paths, output, work_dir=None):
                             encoding="utf-8-sig", newline="")), source, rows, ordered=True)
                         for source in SOURCES
                     ]
-                    counts = scan(ordered_groups(merge(*inputs, key=itemgetter(0, 1))), stream)
+                    counts = scan(merge_sources(inputs), stream)
             except UnsortedInput:
                 # A late ordering change can leave partial findings in the temporary report.
                 stream.seek(0)
@@ -155,9 +174,11 @@ def reconcile(paths, output, work_dir=None):
                         db.execute(SCHEMA)
                         for source in SOURCES:
                             load_source(db, source, paths[source], rows)
-                        db.execute("CREATE INDEX reference_source ON records(reference, source)")
+                        db.execute("CREATE INDEX reference_source ON records(reference, source, currency, amount, line)")
                         db.commit()
-                        counts = scan(db.execute(GROUPS), stream)
+                        groups = ((ref, list(group)) for ref, group in
+                                  groupby(db.execute(GROUPS), key=itemgetter(0)))
+                        counts = scan(groups, stream)
             stream.close()
             temporary.replace(output)
         finally:
