@@ -32,6 +32,26 @@ class ReconciliationTests(unittest.TestCase):
         self.assertEqual(findings["dup"]["sources"]["bank"], {"count": 2, "first_line": 5, "last_line": 6})
         self.assertIsNone(findings["fx"]["differences_from_processor_minor"])
 
+    def test_sorted_and_unsorted_inputs_produce_the_same_findings(self):
+        rows = {
+            "processor": "a,USD,100\nb,USD,200\nc,USD,300\n",
+            "bank": "a,USD,90\nb,USD,200\nb,USD,200\nc,USD,300\n",
+            "ledger": "a,USD,100\nb,USD,200\nc,USD,300\n",
+        }
+        for source, records in rows.items():
+            self.write(source, records)
+        sorted_summary = reconcile(self.paths, self.output)
+        sorted_findings = list(map(json.loads, self.output.read_text().splitlines()))
+
+        # Keep the first exception in place so the fast pass writes it before restarting.
+        self.write("processor", "a,USD,100\nc,USD,300\nb,USD,200\n")
+        unsorted_summary = reconcile(self.paths, self.output)
+        unsorted_findings = list(map(json.loads, self.output.read_text().splitlines()))
+
+        self.assertEqual(unsorted_summary, sorted_summary)
+        sorted_findings[1]["sources"]["processor"].update(first_line=4, last_line=4)
+        self.assertEqual(unsorted_findings, sorted_findings)
+
     def test_invalid_input_preserves_previous_report(self):
         for source in self.paths:
             self.write(source, "A,USD,100\n")

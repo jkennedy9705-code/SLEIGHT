@@ -86,9 +86,11 @@ source names and physical line numbers. Duplicate references include the count
 and first and last line for review. A matching reference clears only the checks
 in this runner. Normalize split settlements and grouped postings before use.
 
-The runner streams CSV batches into a temporary SQLite database and streams
-exceptions to the output file. Use `--work-dir` to choose a disk with sufficient
-space for the temporary database and index. Review the JSON summary on stdout.
+For fastest processing, export all three CSVs in ascending text order by
+reference. The runner merges ordered inputs directly and streams exceptions to
+the output file. It automatically restarts with a temporary SQLite database if
+any input is out of order. Use `--work-dir` to choose where that database and
+index are stored. Review the JSON summary on stdout.
 Exit codes are 0 for no exceptions, 1 for exceptions requiring review, and 2
 for invalid input or processing failure.
 
